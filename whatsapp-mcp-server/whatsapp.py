@@ -378,15 +378,15 @@ def list_chats(
         cursor = conn.cursor()
 
         # Build base query
+        # Without the join there is no messages table to read: select NULLs in its place.
+        last = (
+            "messages.content, messages.sender, messages.is_from_me"
+            if include_last_message
+            else "NULL, NULL, NULL"
+        )
         query_parts = [
-            """
-            SELECT 
-                chats.jid,
-                chats.name,
-                chats.last_message_time,
-                messages.content as last_message,
-                messages.sender as last_sender,
-                messages.is_from_me as last_is_from_me
+            f"""
+            SELECT chats.jid, chats.name, chats.last_message_time, {last}
             FROM chats
         """
         ]
