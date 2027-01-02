@@ -22,6 +22,10 @@ whatsapp-bridge/whatsapp-client
 # downloaded media under store/<chat>/.
 whatsapp-bridge/store/
 **/store/
+# A moved or renamed copy of the store (store.moved-to-*, store.bak) holds the same
+# token and session: one left beside the live one on 2026-12-25 was untracked, not ignored.
+whatsapp-bridge/store*/
+**/store.*/
 
 # LaunchAgent files generated from launchd/whatsapp-bridge.plist.template
 launchd/*.plist
